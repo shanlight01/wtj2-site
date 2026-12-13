@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-13",
+  "url": "https://VOTRE-DOMAINE/downloads/WatchTogether-J2-Setup-1.0.0.exe",
+  "notes": [
+    "Première version publique.",
+    "Salles jusqu'à 8 personnes, navigateur synchronisé, fichier local et partage d'écran.",
+    "Alertes en français, reprise de séance après plantage, chat et panneau Stats."
+  ],
+  "mandatory": false
+}

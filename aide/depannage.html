@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dépannage – WatchTogether J²</title>
+  <meta name="description" content="Les problèmes les plus fréquents et comment les régler.">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="WatchTogether J²">
+  <meta property="og:title" content="Dépannage – WatchTogether J²">
+  <meta property="og:description" content="Les problèmes les plus fréquents et comment les régler.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="../index.html" aria-label="WatchTogether J², accueil">
+        <img src="../assets/mark.svg" alt="" width="22" height="26">
+        <span>WatchTogether <span class="brand__j">J²</span></span>
+      </a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <a href="../index.html#fonctionnalites">Fonctionnalités</a>
+        <a href="../index.html#comment">Comment ça marche</a>
+        <a href="../aide/index.html">Aide</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a class="btn btn--sm" href="../index.html#telecharger">Télécharger</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <article class="page">
+      <div class="wrap wrap--narrow">
+        <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="index.html">Aide</a></li><li aria-current="page">Dépannage</li></ol></nav>
+        <header class="page__head"><p class="eyebrow">Guide</p><h1>Dépannage</h1><p class="lead">Les problèmes les plus fréquents et comment les régler.</p></header>
+        <div class="prose">
+<h2 class="h2">La connexion ne s'établit pas</h2><p>Vérifiez d'abord le code et la connexion Internet de chacun. Les appareils se connectent directement entre eux, et certains réseaux le bloquent :</p><ul class="plain"><li><strong>Réseau très fermé</strong> (entreprise, école, point d'accès public) : essayez depuis un autre réseau, par exemple le partage de connexion de votre téléphone.</li><li><strong>Pare-feu</strong> : vérifiez que l'application est autorisée à communiquer.</li><li><strong>VPN</strong> : essayez de le désactiver temporairement.</li></ul><h2 class="h2">Salle introuvable ou pleine</h2><ul class="plain"><li><strong>Introuvable</strong> : vérifiez le code (6 caractères) et que la salle est toujours ouverte.</li><li><strong>Pleine</strong> : une salle accueille jusqu'à 8 personnes. Attendez qu'une place se libère.</li></ul><h2 class="h2">La vidéo ne se synchronise pas</h2><p>En mode navigateur synchronisé, il arrive que le lecteur de la page ne soit pas détecté. Dans ce cas, passez en <a href="partage-ecran.html">partage d'écran</a>.</p><h2 class="h2">Écran noir sur Netflix et autres plateformes protégées</h2><p>C'est normal : ces plateformes utilisent une protection anti-copie qui empêche l'affichage dans le navigateur intégré. Voyez le guide du partage d'écran.</p><h2 class="h2">Alertes de déconnexion</h2><p>Quand quelqu'un se déconnecte ou perd Internet, la lecture se met en pause pour tout le monde. Quand quelqu'un charge la vidéo, tout le monde l'attend. Ce n'est pas un bug : la lecture reprend d'elle-même.</p><h2 class="h2">Mon antivirus signale le fichier</h2><p>L'application n'étant pas encore signée numériquement, certains antivirus se montrent prudents. Vérifiez que le fichier vient de ce site, puis comparez son empreinte avec celle de la page Télécharger. Dans PowerShell :</p><p><code>Get-FileHash .\WatchTogether-J2-Setup-1.0.0.exe -Algorithm SHA256</code></p><aside class="note note--warn"><strong>Attention</strong><p>Si les deux valeurs diffèrent, n'installez pas le fichier.</p></aside><h2 class="h2">Le panneau 📊 Stats</h2><p>Ouvrez le panneau <strong>📊 Stats</strong> pour voir la qualité et le nombre d'images par seconde de chaque participant. Il aide à repérer qui a une connexion faible et à décider de baisser la qualité.</p><aside class="note note--tip"><strong>Astuce</strong><p>Si une personne est à la peine, essayez la qualité Économique en partage d'écran, ou le mode fichier local, qui est le plus léger.</p></aside>
+        </div>
+        <div class="guide-nav"><a class="next" href="index.html"><span>Retour</span><strong>Sommaire de l'aide <span aria-hidden="true">→</span></strong></a></div>
+      </div>
+    </article>
+    <section class="contact" aria-labelledby="t-contact">
+      <div class="wrap wrap--narrow">
+        <h2 id="t-contact">Une question ? Écrivez-nous</h2>
+        <p>Un souci, une idée, un doute avant d'installer ? Écrivez-nous, nous vous répondrons dès que possible.</p>
+        <a class="btn" href="mailto:contact@VOTRE-DOMAINE">contact@VOTRE-DOMAINE</a>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div class="brand brand--foot"><img src="../assets/mark.svg" alt="" width="20" height="23"><span>WatchTogether <span class="brand__j">J²</span></span></div>
+      <nav aria-label="Pied de page">
+        <a href="../index.html#fonctionnalites">Fonctionnalités</a>
+        <a href="../index.html#telecharger">Télécharger</a>
+        <a href="../aide/index.html">Aide</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../confidentialite.html">Confidentialité</a>
+        <a href="../mentions-legales.html">Mentions légales</a>
+        <a href="mailto:contact@VOTRE-DOMAINE">Contact</a>
+      </nav>
+      <p class="small">© 2026 WatchTogether J²</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

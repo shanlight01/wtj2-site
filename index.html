@@ -1,33 +1,324 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Télécharger l'application</title>
-<style>
-  :root { --fond:#f7f7fb; --texte:#1c1b22; --accent:#5b3fd6; }
-  @media (prefers-color-scheme: dark) { :root { --fond:#141319; --texte:#eeedf5; --accent:#8d76f0; } }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--fond); color:var(--texte); font-family:system-ui,sans-serif; text-align:center; }
-  main { max-width:32rem; padding:2rem; }
-  h1 { font-size:2rem; margin:0 0 .5rem; }
-  a.bouton { display:inline-block; margin-top:1.5rem; padding:.9rem 1.8rem; border-radius:.75rem; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WatchTogether J² – Regardez le même film, au même instant</title>
+  <meta name="description" content="WatchTogether J² est une application Windows gratuite pour regarder des vidéos à distance, en synchronisation parfaite, jusqu'à 8 personnes. Sans compte, en connexion directe.">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="WatchTogether J²">
+  <meta property="og:title" content="WatchTogether J² – Le même film. Au même instant.">
+  <meta property="og:description" content="Regardez ensemble à distance, jusqu'à 8 personnes. Gratuit, sans compte, pour Windows 10/11.">
+  <meta property="og:image" content="assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main>
-  <h1 id="nom"></h1>
-  <p id="description"></p>
-  <a class="bouton" id="telecharger">Télécharger</a>
-</main>
-<script>
-  const NOM = "WatchTogether";
-  const DESCRIPTION = "Application pour Windows.";
-  const FICHIER = "https://github.com/shanlight01/wtj2-site/releases/latest/download/WatchTogether-J2-Setup-1.0.0.exe";
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-  document.title = "Télécharger " + NOM;
-  document.getElementById("nom").textContent = NOM;
-  document.getElementById("description").textContent = DESCRIPTION;
-  document.getElementById("telecharger").href = FICHIER;
-</script>
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#accueil" aria-label="WatchTogether J², accueil">
+        <img src="assets/mark.svg" alt="" width="22" height="26">
+        <span>WatchTogether <span class="brand__j">J²</span></span>
+      </a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#comment">Comment ça marche</a>
+        <a href="aide/index.html">Aide</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--sm" href="downloads/WatchTogether-J2-Setup-1.0.0.exe" data-download>Télécharger</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="wrap hero__in">
+        <div class="hero__text">
+        <p class="eyebrow">Application Windows · Gratuite</p>
+        <h1>Le même film.<br>Au même instant.<br><em>Où que vous soyez.</em></h1>
+        <p class="lead">Créez une salle, donnez le code à vos proches, et regardez ensemble en parfaite synchronisation. Pause, lecture, avance : tout le monde reste calé sur la même image.</p>
+        <div class="hero__cta">
+          <a class="btn btn--lg" href="downloads/WatchTogether-J2-Setup-1.0.0.exe" data-download>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+            Télécharger pour Windows
+          </a>
+          <a class="link-arrow" href="#comment">Voir comment ça marche <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="meta">Version 1.0.0 · 82 Mo · Windows 10/11 64 bits · Gratuit</p>
+        <p class="os-note" id="os-note" hidden>Disponible pour Windows. Mac et Linux arrivent plus tard.</p>
+        </div>
+        <div class="poster" aria-hidden="true">
+          <div class="poster__back"></div>
+          <div class="poster__card">
+            <div class="scene"></div>
+            <div class="poster__top"><img src="assets/mark.svg" alt="" width="20" height="23"><span>Séance du soir</span></div>
+            <div class="poster__mid"><span>Salle</span>K7P2QX</div>
+            <div class="poster__chips"><span>👥 3/8</span><span>✓ Synchronisé</span><span>00:42:17</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="En bref">
+      <ul class="wrap trust__list">
+        <li><strong>Gratuit</strong><span>Sans abonnement</span></li>
+        <li><strong>Sans compte</strong><span>Aucune inscription</span></li>
+        <li><strong>Jusqu'à 8 personnes</strong><span>Par salle</span></li>
+        <li><strong>Connexion directe</strong><span>D'appareil à appareil</span></li>
+      </ul>
+    </section>
+
+    <section class="cinema" aria-labelledby="t-cinema">
+      <div class="wrap">
+        <div class="section-head section-head--dark reveal">
+          <p class="eyebrow eyebrow--dark">L'application</p>
+          <h2 id="t-cinema">Le salon, version écran.</h2>
+          <p>Une seule fenêtre : la vidéo, la salle et la conversation.</p>
+        </div>
+
+        <div class="app reveal" aria-hidden="true">
+          <div class="app__bar">
+            <img src="assets/mark.svg" alt="" width="16" height="18">
+            <span class="app__name">WatchTogether</span>
+            <span class="app__chip">Salle K7P2QX</span>
+            <span class="app__count">👥 3/8</span>
+            <span class="app__tabs">
+              <span class="tab tab--on">Navigateur synchronisé</span>
+              <span class="tab">Fichier local</span>
+              <span class="tab">Partage d'écran</span>
+            </span>
+          </div>
+          <div class="app__alert">⏳ Sam charge la vidéo… lecture en pause pour tout le monde.</div>
+          <div class="app__main">
+            <div class="app__video">
+              <div class="scene"></div>
+              <span class="sync">✓ Synchronisé</span>
+              <div class="player">
+                <span class="player__btn"></span>
+                <span class="player__time">42:18</span>
+                <span class="player__track"><span class="player__fill"></span></span>
+                <span class="player__time">1:56:04</span>
+              </div>
+            </div>
+            <div class="app__chat">
+              <div class="chat__title">Chat</div>
+              <div class="msg"><b>Léa</b>On lance ?</div>
+              <div class="msg"><b>Sam</b>Go 🍿</div>
+              <div class="msg msg--me"><b>Toi</b>Pause 2 min, je reviens</div>
+              <div class="chat__input">Écrire un message…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="comment" aria-labelledby="t-comment">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Comment ça marche</p>
+          <h2 id="t-comment">Trois étapes, et le film commence.</h2>
+        </div>
+        <ol class="steps__list">
+          <li class="step reveal">
+            <span class="step__n" aria-hidden="true">1</span>
+            <h3>Créez une salle</h3>
+            <p>Ouvrez l'application et créez une salle en un clic. Pas de compte, pas de formulaire.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n" aria-hidden="true">2</span>
+            <h3>Partagez le code</h3>
+            <p>Vous recevez un code à 6 caractères. Donnez-le aux autres : jusqu'à 8 personnes peuvent entrer.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n" aria-hidden="true">3</span>
+            <h3>Regardez ensemble</h3>
+            <p>Choisissez votre façon de regarder. La lecture reste synchronisée pour tout le monde.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ways" id="fonctionnalites" aria-labelledby="t-ways">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Trois façons de regarder</p>
+          <h2 id="t-ways">Une salle, plusieurs manières de partager.</h2>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38"/><circle cx="10" cy="13" r=".8"/><circle cx="14" cy="13" r=".8"/><path d="M20 24l10 5-10 5z"/></svg>
+            <h3>Navigateur synchronisé</h3>
+            <p>Collez le lien d'une page vidéo : elle s'ouvre chez tout le monde. Pause, lecture, avance et vitesse sont synchronisées, même si le lecteur se trouve dans un cadre intégré.</p>
+          </article>
+          <article class="card reveal">
+            <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5h19l9 9v29H10z"/><path d="M29 5v9h9"/><path d="M19 24l9 5-9 5z"/></svg>
+            <h3>Fichier local</h3>
+            <p>Chacun ouvre le même fichier et seule la lecture est synchronisée : la qualité reste parfaite. Ou bien l'un des membres le diffuse aux autres.</p>
+          </article>
+          <article class="card reveal">
+            <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="40" height="26" rx="3"/><path d="M16 42h16M24 34v8"/><path d="M24 28V16m0 0l-5 5m5-5l5 5"/></svg>
+            <h3>Partage d'écran</h3>
+            <p>Partagez tout l'écran ou une seule fenêtre, avec le son pour un écran entier. Qualité Économique, Normale ou Maximale, selon votre connexion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="details" aria-labelledby="t-details">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Les détails qui comptent</p>
+          <h2 id="t-details">Pensée pour que rien ne gâche la séance.</h2>
+        </div>
+        <ul class="grid">
+          <li class="reveal"><h3>Tout le monde pilote</h3><p>Pause, avance, vitesse : chacun peut agir sur la lecture, pour tous.</p></li>
+          <li class="reveal"><h3>Alertes en français</h3><p>Quelqu'un perd Internet ou se déconnecte ? La lecture se met en pause pour tous. Quelqu'un charge ? Tout le monde l'attend.</p></li>
+          <li class="reveal"><h3>La salle survit à l'hôte</h3><p>Si l'hôte part, la salle reste ouverte : un autre membre prend le relais.</p></li>
+          <li class="reveal"><h3>Stats de qualité</h3><p>Un panneau montre la qualité et le nombre d'images par seconde de chacun.</p></li>
+          <li class="reveal"><h3>Qualité au choix</h3><p>Économique, Normale ou Maximale pour le partage d'écran.</p></li>
+          <li class="reveal"><h3>Favoris et historique</h3><p>Retrouvez vos pages et vos vidéos en un clic.</p></li>
+          <li class="reveal"><h3>Reprise après plantage</h3><p>Un souci informatique ? La séance peut reprendre là où vous en étiez.</p></li>
+          <li class="reveal"><h3>Chat intégré</h3><p>Réagissez et organisez la pause sans quitter la fenêtre.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="privacy" id="vie-privee" aria-labelledby="t-privacy">
+      <div class="wrap wrap--narrow reveal">
+        <p class="eyebrow">Vie privée</p>
+        <h2 id="t-privacy">Entre vous, sans intermédiaire.</h2>
+        <p>Les appareils se connectent <strong>directement les uns aux autres</strong> (pair-à-pair). Un service public sert uniquement à les mettre en relation : c'est lui qui permet à votre appareil de trouver celui de vos proches grâce au code de la salle. La vidéo, le son et le chat ne passent par aucun serveur à nous, et nous ne stockons rien : pas de compte, pas d'historique côté serveur. Votre historique et vos favoris restent sur votre ordinateur.</p>
+      </div>
+    </section>
+
+    <section class="download" id="telecharger" aria-labelledby="t-dl">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Télécharger</p>
+          <h2 id="t-dl">WatchTogether J² pour Windows</h2>
+        </div>
+        <div class="dl">
+          <div class="dl__card reveal">
+            <div class="dl__top">
+              <div>
+                <h3>Version 1.0.0</h3>
+                <p class="muted">Publiée le 13 décembre 2026</p>
+              </div>
+              <a class="btn btn--lg" href="downloads/WatchTogether-J2-Setup-1.0.0.exe" data-download>Télécharger l'installateur</a>
+            </div>
+            <dl class="specs">
+              <div><dt>Taille</dt><dd>environ 82 Mo</dd></div>
+              <div><dt>Configuration requise</dt><dd>Windows 10 ou 11</dd></div>
+              <div><dt>Architecture</dt><dd>64 bits (x64)</dd></div>
+              <div><dt>Prix</dt><dd>Gratuit, sans compte</dd></div>
+              <div class="specs__wide"><dt>SHA-256</dt><dd><code>49f7922907ab89758f449618bdebc229504ff1db8dfa172b70c2315fca4c10af</code></dd></div>
+            </dl>
+            <p class="small">Un guide pas à pas est disponible : <a href="aide/installer.html">installer l'application</a>. Comparez cette empreinte à celle de votre fichier pour vérifier qu'il n'a pas été altéré (voir la FAQ).</p>
+          </div>
+
+          <div class="install">
+            <h3 class="reveal">Installer en 3 étapes</h3>
+            <ol class="install__list">
+              <li class="reveal"><span class="step__n" aria-hidden="true">1</span><div><strong>Lancez l'installateur</strong><p>Ouvrez le fichier <code>WatchTogether-J2-Setup-1.0.0.exe</code> que vous venez de télécharger.</p></div></li>
+              <li class="reveal"><span class="step__n" aria-hidden="true">2</span><div><strong>Si Windows affiche un avertissement</strong><p>L'application n'est pas encore signée numériquement : c'est pourquoi Windows SmartScreen peut afficher « Windows a protégé votre PC ». Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</p></div></li>
+              <li class="reveal"><span class="step__n" aria-hidden="true">3</span><div><strong>Créez votre première salle</strong><p>Une fois installée, ouvrez l'application, créez une salle et partagez le code.</p></div></li>
+            </ol>
+
+            <figure class="smart reveal" aria-label="Illustration du message SmartScreen">
+              <div class="smart__win" aria-hidden="true">
+                <div class="smart__title">Windows a protégé votre PC</div>
+                <p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue. L'exécuter peut mettre votre PC en danger.</p>
+                <span class="smart__link">Informations complémentaires</span>
+                <div class="smart__arrow">↓</div>
+                <div class="smart__info"><span>Application : WatchTogether-J2-Setup-1.0.0.exe</span></div>
+                <div class="smart__btns"><span class="smart__btn smart__btn--hl">Exécuter quand même</span><span class="smart__btn">Ne pas exécuter</span></div>
+              </div>
+              <figcaption>Illustration simplifiée : cliquez d'abord sur « Informations complémentaires », puis sur « Exécuter quand même ». Le texte exact varie selon votre version de Windows.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="news" id="nouveautes" aria-labelledby="t-news">
+      <div class="wrap wrap--narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">Nouveautés</p>
+          <h2 id="t-news">Version 1.0.0 <span class="date">· 13 décembre 2026</span></h2>
+        </div>
+        <ul class="notes reveal">
+          <li>Première version publique.</li>
+          <li>Salles jusqu'à 8 personnes, avec code à 6 caractères.</li>
+          <li>Trois modes : navigateur synchronisé, fichier local, partage d'écran.</li>
+          <li>Alertes en français : déconnexion, perte de connexion, chargement.</li>
+          <li>Migration automatique de l'hôte quand il quitte la salle.</li>
+          <li>Chat, panneau Stats, favoris, historique et reprise après plantage.</li>
+        </ul>
+        <p class="reveal">Les mises à jour seront annoncées dans l'appli : vous pourrez continuer à l'utiliser et installer la nouvelle version quand vous voulez.</p>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="t-faq">
+      <div class="wrap wrap--narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="t-faq">Questions fréquentes</h2>
+        </div>
+        <div class="faq__list">
+          <details><summary>WatchTogether J² est-il gratuit ?</summary><p>Oui, l'application est entièrement gratuite.</p></details>
+          <details><summary>Faut-il créer un compte ?</summary><p>Non. Aucune inscription : vous installez, vous créez une salle, et c'est tout.</p></details>
+          <details><summary>Combien de personnes dans une salle ?</summary><p>Jusqu'à 8 personnes, vous compris. Chacun entre avec le code à 6 caractères de la salle.</p></details>
+          <details><summary>Netflix, Disney+, Prime Video… fonctionnent-ils ?</summary><p>Pas dans le navigateur intégré : les plateformes protégées ne s'y lisent pas. Vous pouvez en revanche utiliser le <strong>partage d'écran</strong> pour montrer une fenêtre ou un écran à vos proches, dans le respect des conditions d'utilisation du service concerné.</p></details>
+          <details><summary>Windows affiche « Windows a protégé votre PC ». Que faire ?</summary>
+            <p>L'application n'est pas encore signée numériquement, donc SmartScreen peut la signaler. Si vous l'avez téléchargée depuis ce site, cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</p>
+            <p>Sur Windows 11, <strong>Smart App Control</strong> peut aussi bloquer l'installation. Pour savoir s'il est actif : ouvrez Sécurité Windows, puis « Contrôle des applications et du navigateur », puis « Paramètres de Smart App Control ». Attention : une fois désactivé, Smart App Control ne peut pas être réactivé sans réinitialiser Windows. Ne le désactivez que si vous faites confiance au fichier, après avoir vérifié son empreinte SHA-256, et en connaissance de cause. En cas de doute, ne modifiez rien.</p>
+          </details>
+          <details><summary>Existe-t-il une version Mac ou Linux ?</summary><p>Pas encore. L'application est disponible pour Windows 10 et 11 (64 bits). Mac et Linux arriveront plus tard.</p></details>
+          <details><summary>Que deviennent mes données ?</summary><p>Les appareils se connectent directement entre eux. Un service public sert seulement à les mettre en relation ; la vidéo ne passe par aucun serveur à nous et nous ne stockons rien. Vos favoris et votre historique restent sur votre ordinateur.</p></details>
+          <details><summary>La connexion ne s'établit pas. Que faire ?</summary><p>Vérifiez d'abord que le code est correct et que chacun est bien connecté à Internet. Certains réseaux très fermés (entreprise, école, certains points d'accès publics) peuvent bloquer la connexion directe : essayez depuis un autre réseau, par exemple le partage de connexion de votre téléphone.</p></details>
+          <details><summary>Mon antivirus signale le fichier. Est-ce normal ?</summary><p>L'application n'étant pas encore signée numériquement, certains antivirus peuvent se montrer prudents avec un fichier peu répandu. Vérifiez que vous l'avez téléchargé depuis ce site et comparez son empreinte avec celle indiquée dans la section Télécharger. Dans PowerShell : <code>Get-FileHash .\WatchTogether-J2-Setup-1.0.0.exe -Algorithm SHA256</code>. Si les valeurs diffèrent, n'installez pas le fichier.</p></details>
+          <details><summary>Que se passe-t-il si l'hôte quitte la salle ?</summary><p>La salle reste ouverte : un autre membre prend le relais et la séance continue.</p></details>
+        </div>
+        <p class="reveal faq__more">Une autre question ? Consultez le <a href="aide/index.html">centre d'aide</a>.</p>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="t-contact">
+      <div class="wrap wrap--narrow">
+        <h2 id="t-contact">Une question ? Écrivez-nous</h2>
+        <p>Un souci, une idée, un doute avant d'installer ? Écrivez-nous, nous vous répondrons dès que possible.</p>
+        <a class="btn" href="mailto:contact@VOTRE-DOMAINE">contact@VOTRE-DOMAINE</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div class="brand brand--foot"><img src="assets/mark.svg" alt="" width="20" height="23"><span>WatchTogether <span class="brand__j">J²</span></span></div>
+      <nav aria-label="Pied de page">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#vie-privee">Vie privée</a>
+        <a href="#telecharger">Télécharger</a>
+        <a href="#nouveautes">Nouveautés</a>
+        <a href="aide/index.html">Aide</a>
+        <a href="#faq">FAQ</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="mailto:contact@VOTRE-DOMAINE">Contact</a>
+      </nav>
+      <p class="small">© 2026 WatchTogether J²</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
