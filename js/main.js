@@ -2,7 +2,7 @@
   'use strict';
 
   // Lien de téléchargement centralisé : à modifier ici uniquement.
-  var DOWNLOAD_URL = 'downloads/WatchTogether-J2-Setup-1.0.0.exe';
+  var DOWNLOAD_URL = 'https://github.com/shanlight01/wtj2-site/releases/latest/download/WatchTogether-J2-Setup-1.0.0.exe';
 
   // Liens de téléchargement
   document.querySelectorAll('[data-download]').forEach(function (a) {
