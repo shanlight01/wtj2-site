@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger l'application</title>
+<style>
+  :root { --fond:#f7f7fb; --texte:#1c1b22; --accent:#5b3fd6; }
+  @media (prefers-color-scheme: dark) { :root { --fond:#141319; --texte:#eeedf5; --accent:#8d76f0; } }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--fond); color:var(--texte); font-family:system-ui,sans-serif; text-align:center; }
+  main { max-width:32rem; padding:2rem; }
+  h1 { font-size:2rem; margin:0 0 .5rem; }
+  a.bouton { display:inline-block; margin-top:1.5rem; padding:.9rem 1.8rem; border-radius:.75rem; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="nom"></h1>
+  <p id="description"></p>
+  <a class="bouton" id="telecharger">Télécharger</a>
+</main>
+<script>
+  const NOM = "WatchTogether";
+  const DESCRIPTION = "Application pour Windows.";
+  const FICHIER = "https://github.com/shanlight01/wtj2-site/releases/latest/download/WatchTogether-J2-Setup-1.0.0.exe";
+
+  document.title = "Télécharger " + NOM;
+  document.getElementById("nom").textContent = NOM;
+  document.getElementById("description").textContent = DESCRIPTION;
+  document.getElementById("telecharger").href = FICHIER;
+</script>
+</body>
+</html>
