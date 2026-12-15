@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
-  "date": "2026-12-13",
-  "url": "https://github.com/shanlight01/wtj2-site/releases/latest/download/WatchTogether-J2-Setup-1.0.0.exe",
+  "version": "1.1.0",
+  "date": "2026-12-15",
+  "url": "https://github.com/shanlight01/wtj2-site/releases/latest/download/WatchTogether-J2-Setup-1.1.0.exe",
   "notes": [
-    "Première version publique.",
-    "Salles jusqu'à 8 personnes, navigateur synchronisé, fichier local et partage d'écran.",
-    "Alertes en français, reprise de séance après plantage, chat et panneau Stats."
+    "Alerte de mise à jour intégrée.",
+    "Nouvelle interface.",
+    "Corrections de connexion."
   ],
   "mandatory": false
 }
