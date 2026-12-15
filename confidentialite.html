@@ -47,6 +47,7 @@
 <p>Les appareils des membres d'une salle se connectent directement les uns aux autres. La vidéo, le son et le chat ne passent par aucun serveur de WatchTogether J², et nous ne les stockons pas. Conséquence propre au pair-à-pair : <strong>votre adresse IP peut être visible par les autres membres de la salle</strong>, comme dans toute connexion directe. Ne rejoignez une salle qu'avec des personnes de confiance.</p>
 <h2 class="h2">Service public de mise en relation</h2>
 <p>Pour que les appareils se trouvent, l'application utilise le service public de mise en relation PeerJS (<code>0.peerjs.com</code>), qui n'est pas exploité par WatchTogether J². Ce service voit les identifiants techniques utilisés pour établir la connexion et les adresses IP des appareils qui le contactent. La vidéo n'y transite pas. Ce service est soumis à ses propres conditions et à sa propre politique de confidentialité.</p>
+<p>Quand la connexion directe est impossible (réseau mobile, box ou pare-feu très stricts), l'application peut passer par un <strong>serveur relais public (TURN)</strong>, le service gratuit Open Relay (<code>openrelay.metered.ca</code>), qui n'est pas exploité par WatchTogether J². Dans ce cas seulement, les données échangées entre les membres de la salle (commandes de lecture, messages du chat et, en partage d'écran, le flux vidéo) transitent par ce relais, chiffrées par WebRTC (DTLS/SRTP). Ce service voit les adresses IP des appareils concernés et est soumis à ses propres conditions.</p>
 <h2 class="h2">Stockage local sur votre ordinateur</h2>
 <p>L'application enregistre sur votre ordinateur : votre pseudo, vos favoris, votre historique et les informations de séance (pour pouvoir reprendre une salle après un plantage). Ces données restent sur votre machine et ne nous sont pas transmises. Elles disparaissent si vous les supprimez ou désinstallez l'application.</p>
 <h2 class="h2">Ce site web</h2>
@@ -54,7 +55,7 @@
 <h2 class="h2">Vos droits</h2>
 <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité sur les données personnelles qui vous concernent, ainsi que du droit d'introduire une réclamation auprès de la CNIL (cnil.fr). Nous ne détenons pas de compte ni de profil sur vous ; les données locales de l'application peuvent être supprimées directement depuis votre ordinateur.</p>
 <h2 class="h2">Responsable et contact</h2>
-<p>Responsable du traitement : <mark class="todo">[À COMPLÉTER : nom ou raison sociale de l'éditeur]</mark><br>Pour exercer vos droits ou poser une question : <a href="mailto:contact@VOTRE-DOMAINE">contact@VOTRE-DOMAINE</a></p></div>
+<p>Responsable du traitement : <mark class="todo">[À COMPLÉTER : nom ou raison sociale de l'éditeur]</mark><br>Pour exercer vos droits ou poser une question : <a href="mailto:contact@wtj2.space">contact@wtj2.space</a></p></div>
       </div>
     </article>
   </main>
@@ -68,7 +69,7 @@
         <a href="index.html#faq">FAQ</a>
         <a href="confidentialite.html">Confidentialité</a>
         <a href="mentions-legales.html">Mentions légales</a>
-        <a href="mailto:contact@VOTRE-DOMAINE">Contact</a>
+        <a href="mailto:contact@wtj2.space">Contact</a>
       </nav>
       <p class="small">© 2026 WatchTogether J²</p>
     </div>

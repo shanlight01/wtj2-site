@@ -13,9 +13,12 @@
   <meta property="og:site_name" content="WatchTogether J²">
   <meta property="og:title" content="WatchTogether J² – Le même film. Au même instant.">
   <meta property="og:description" content="Regardez ensemble à distance, jusqu'à 8 personnes. Gratuit, sans compte, pour Windows 10/11.">
-  <meta property="og:image" content="assets/icon.png">
+  <meta property="og:image" content="https://wtj2.space/assets/icon.png">
+  <meta property="og:url" content="https://wtj2.space/">
+  <link rel="canonical" href="https://wtj2.space/">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className+=" has-js"</script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -62,7 +65,7 @@
             <div class="scene"></div>
             <div class="poster__top"><img src="assets/mark.svg" alt="" width="20" height="23"><span>Séance du soir</span></div>
             <div class="poster__mid"><span>Salle</span>K7P2QX</div>
-            <div class="poster__chips"><span>👥 3/8</span><span>✓ Synchronisé</span><span>00:42:17</span></div>
+            <div class="poster__chips"><span data-count>👥 3/8</span><span>✓ Synchronisé</span><span data-clock>00:42:17</span></div>
           </div>
         </div>
       </div>
@@ -85,35 +88,38 @@
           <p>Une seule fenêtre : la vidéo, la salle et la conversation.</p>
         </div>
 
-        <div class="app reveal" aria-hidden="true">
+        <div class="app reveal">
           <div class="app__bar">
-            <img src="assets/mark.svg" alt="" width="16" height="18">
-            <span class="app__name">WatchTogether</span>
-            <span class="app__chip">Salle K7P2QX</span>
-            <span class="app__count">👥 3/8</span>
-            <span class="app__tabs">
-              <span class="tab tab--on">Navigateur synchronisé</span>
-              <span class="tab">Fichier local</span>
-              <span class="tab">Partage d'écran</span>
+            <img src="assets/mark.svg" alt="" width="16" height="18" aria-hidden="true">
+            <span class="app__name" aria-hidden="true">WatchTogether</span>
+            <span class="app__chip" aria-hidden="true">Salle K7P2QX</span>
+            <span class="app__count" aria-hidden="true">👥 3/8</span>
+            <span class="app__tabs" role="tablist" aria-label="Mode de lecture">
+              <button class="tab tab--on" type="button" role="tab" id="tab-web" aria-selected="true" aria-controls="vsrc-web">Navigateur synchronisé</button>
+              <button class="tab" type="button" role="tab" id="tab-file" aria-selected="false" tabindex="-1" aria-controls="vsrc-file">Fichier local</button>
+              <button class="tab" type="button" role="tab" id="tab-share" aria-selected="false" tabindex="-1" aria-controls="vsrc-share">Partage d'écran</button>
             </span>
           </div>
-          <div class="app__alert">⏳ Sam charge la vidéo… lecture en pause pour tout le monde.</div>
+          <div class="app__alert" aria-hidden="true">⏳ Sam charge la vidéo… lecture en pause pour tout le monde.</div>
           <div class="app__main">
             <div class="app__video">
-              <div class="scene"></div>
-              <span class="sync">✓ Synchronisé</span>
-              <div class="player">
+              <div class="scene" aria-hidden="true"></div>
+              <div class="vsrc is-on" id="vsrc-web" role="tabpanel" aria-labelledby="tab-web"><div class="vsrc__url"><span aria-hidden="true">🔒</span> https://video.exemple.fr/le-film</div></div>
+              <div class="vsrc" id="vsrc-file" role="tabpanel" aria-labelledby="tab-file"><div class="vsrc__file"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5h19l9 9v29H10z"/><path d="M29 5v9h9"/><path d="M19 24l9 5-9 5z"/></svg>film.mkv</div></div>
+              <div class="vsrc" id="vsrc-share" role="tabpanel" aria-labelledby="tab-share"><div class="vsrc__share">Écran partagé · 1080p</div></div>
+              <span class="sync" aria-hidden="true">✓ Synchronisé</span>
+              <div class="player" aria-hidden="true">
                 <span class="player__btn"></span>
                 <span class="player__time">42:18</span>
                 <span class="player__track"><span class="player__fill"></span></span>
                 <span class="player__time">1:56:04</span>
               </div>
             </div>
-            <div class="app__chat">
+            <div class="app__chat" aria-hidden="true">
               <div class="chat__title">Chat</div>
-              <div class="msg"><b>Léa</b>On lance ?</div>
-              <div class="msg"><b>Sam</b>Go 🍿</div>
-              <div class="msg msg--me"><b>Toi</b>Pause 2 min, je reviens</div>
+              <div class="msg"><b>Léa<span class="msg__w"> écrit…</span></b><span class="msg__t">On lance ?</span><i class="msg__dots"><i></i><i></i><i></i></i></div>
+              <div class="msg"><b>Sam<span class="msg__w"> écrit…</span></b><span class="msg__t">Go 🍿</span><i class="msg__dots"><i></i><i></i><i></i></i></div>
+              <div class="msg msg--me"><b>Toi<span class="msg__w"> écrit…</span></b><span class="msg__t">Pause 2 min, je reviens</span><i class="msg__dots"><i></i><i></i><i></i></i></div>
               <div class="chat__input">Écrire un message…</div>
             </div>
           </div>
@@ -144,6 +150,55 @@
             <p>Choisissez votre façon de regarder. La lecture reste synchronisée pour tout le monde.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="demo" id="demo" aria-labelledby="t-demo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Démo interactive</p>
+          <h2 id="t-demo">Essayez la synchro</h2>
+          <p>Cliquez sur l'un des deux lecteurs : l'autre suit.</p>
+        </div>
+        <div class="demo__stage reveal">
+          <div class="demo__players">
+          <div class="mp" data-player="me">
+            <div class="mp__screen">
+              <div class="scene" aria-hidden="true"></div>
+              <span class="mp__who">Toi</span>
+              <span class="mp__badge" data-badge>✓ Synchronisé</span>
+              <span class="mp__rate" data-prate aria-hidden="true">1×</span>
+              <span class="mp__flash" aria-hidden="true"></span>
+            </div>
+            <div class="mp__ctrl">
+              <button class="mp__play" type="button" data-play aria-label="Lecture, lecteur Toi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path data-icon fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+              <span class="mp__time" data-time>38:20</span>
+              <div class="mp__bar" role="slider" tabindex="0" data-bar aria-label="Position de lecture, lecteur Toi" aria-valuemin="0" aria-valuemax="6120" aria-valuenow="2300" aria-valuetext="38:20 sur 102:00"><span class="mp__rail"><span class="mp__fill" data-fill></span><span class="mp__thumb" data-thumb></span></span></div>
+              <span class="mp__time mp__time--end">102:00</span>
+            </div>
+          </div>
+          <div class="mp" data-player="lea">
+            <div class="mp__screen">
+              <div class="scene" aria-hidden="true"></div>
+              <span class="mp__who">Léa</span>
+              <span class="mp__badge" data-badge>✓ Synchronisé</span>
+              <span class="mp__rate" data-prate aria-hidden="true">1×</span>
+              <span class="mp__flash" aria-hidden="true"></span>
+            </div>
+            <div class="mp__ctrl">
+              <button class="mp__play" type="button" data-play aria-label="Lecture, lecteur Léa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path data-icon fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+              <span class="mp__time" data-time>38:20</span>
+              <div class="mp__bar" role="slider" tabindex="0" data-bar aria-label="Position de lecture, lecteur Léa" aria-valuemin="0" aria-valuemax="6120" aria-valuenow="2300" aria-valuetext="38:20 sur 102:00"><span class="mp__rail"><span class="mp__fill" data-fill></span><span class="mp__thumb" data-thumb></span></span></div>
+              <span class="mp__time mp__time--end">102:00</span>
+            </div>
+          </div>
+          </div>
+          <div class="demo__status" role="status" aria-live="polite"><span class="demo__msg" data-status></span></div>
+          <div class="demo__tools">
+            <button class="pill" type="button" data-outage>Simuler une coupure</button>
+            <button class="pill" type="button" data-rate aria-label="Changer la vitesse, actuellement 1×">Changer la vitesse <span class="pill__v" data-rate-v aria-hidden="true">1×</span></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -196,7 +251,7 @@
       <div class="wrap wrap--narrow reveal">
         <p class="eyebrow">Vie privée</p>
         <h2 id="t-privacy">Entre vous, sans intermédiaire.</h2>
-        <p>Les appareils se connectent <strong>directement les uns aux autres</strong> (pair-à-pair). Un service public sert uniquement à les mettre en relation : c'est lui qui permet à votre appareil de trouver celui de vos proches grâce au code de la salle. La vidéo, le son et le chat ne passent par aucun serveur à nous, et nous ne stockons rien : pas de compte, pas d'historique côté serveur. Votre historique et vos favoris restent sur votre ordinateur.</p>
+        <p>Les appareils se connectent <strong>directement les uns aux autres</strong> (pair-à-pair). Un service public sert uniquement à les mettre en relation : c'est lui qui permet à votre appareil de trouver celui de vos proches grâce au code de la salle. La vidéo, le son et le chat ne passent par aucun serveur à nous, et nous ne stockons rien : pas de compte, pas d'historique côté serveur. Votre historique et vos favoris restent sur votre ordinateur. Si un réseau bloque la connexion directe, un relais public chiffré peut prendre le relais (<a href="confidentialite.html">en savoir plus</a>).</p>
       </div>
     </section>
 
@@ -220,7 +275,7 @@
               <div><dt>Configuration requise</dt><dd>Windows 10 ou 11</dd></div>
               <div><dt>Architecture</dt><dd>64 bits (x64)</dd></div>
               <div><dt>Prix</dt><dd>Gratuit, sans compte</dd></div>
-              <div class="specs__wide"><dt>SHA-256</dt><dd><code>49f7922907ab89758f449618bdebc229504ff1db8dfa172b70c2315fca4c10af</code></dd></div>
+              <div class="specs__wide"><dt>SHA-256</dt><dd><code>22277f228113b5dc7f514350bb7ce9710dadce4488a5b7167263ded0e3f79ddd</code></dd></div>
             </dl>
             <p class="small">Un guide pas à pas est disponible : <a href="aide/installer.html">installer l'application</a>. Comparez cette empreinte à celle de votre fichier pour vérifier qu'il n'a pas été altéré (voir la FAQ).</p>
           </div>
